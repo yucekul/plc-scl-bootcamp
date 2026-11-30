@@ -34,6 +34,7 @@
 
 1- IEC sayıcıları kendi içlerinde donanımsal olarak kenar algılama özelliğine sahiptir, `R_TRIG` koymaya gerek yoktur.
 
-2- INT en fazla 32.767'ye kadar sayabilir. Eğer bir konveyör banttaki toplam paket sayısını aylık olarak sayacaksan bu sayı birkaç günde dolar! Sayıcıyı oluştururken açılır menüden tipini IEC_Counter yerine IEC_DCounter (DINT), hatta eksiye hiç düşmeyeceksen IEC_UDCounter (UDINT - 4.2 Milyar) olarak seçmelisin.
+2- INT en fazla 32.767'ye kadar sayabilir. Eğer bir konveyör banttaki toplam paket sayısını aylık olarak sayacaksan bu sayı birkaç günde dolar! Sayıcıyı oluştururken açılır menüden tipini IEC_Counter yerine IEC_DCounter (DINT), hatta eksiye hiç düşmeyeceksek
+ IEC_UDCounter (UDINT - 4.2 Milyar) olarak seçmeliyiz.
 
-3- Bir sayıcının Reset (veya Load) bacağı TRUE olduğu sürece, sayma bacağına (CU veya CD) trilyonlarca sinyal gelse bile sayıcı çalışmaz, 0'da çakılı kalır. Sistemin neden saymadığını ararken her zaman önce Reset bacağına gelen sinyale (belki de takılı kalmış bir butona) bakmalısın.
+3- Bir sayıcının Reset (veya Load) bacağı TRUE olduğu sürece, sayma bacağına (CU veya CD) trilyonlarca sinyal gelse bile sayıcı çalışmaz, 0'da çakılı kalır. Sistemin neden saymadığını ararken her zaman önce Reset bacağına gelen sinyale (belki de takılı kalmış bir butona) bakmalıyız  .

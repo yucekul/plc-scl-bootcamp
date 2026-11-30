@@ -1,20 +1,19 @@
 # Array of UDTs Nedir?
 
-Bir UDT (Örn: `UDT_WashRecipe`) bir ürünün tüm reçete parametrelerini (Ad, Sıcaklık, Süre, Devir) tek bir pakette toplar. Bu UDT'den bir dizi (`Array[1..5] of "UDT_WashRecipe"`) oluşturduğunuzda, PLC içinde mini bir **Excel Tablosu (Veritabanı)** kurmuş olursunuz.
+Bir UDT (Örn: `UDT_Recipe`) bir ürünün tüm reçete parametrelerini (Sıcaklık, Süre, Devir) tek bir pakette toplar. Bu UDT'den bir dizi (`Array[1..3] of "UDT_Recipe"`) oluşturduğumuzda, PLC içinde mini bir **Excel Tablosu (Veritabanı)** kurmuş oluruz.
 SCL'de aynı tipteki iki UDT birbirine **tek satırda** kopyalanır:
-`AktifRecete := ReceteTablosu[SecilenNo];`
+`#q_stActive := #stat_aRecipes[#i_iRecipeNo];`
 
 
-# Neden `InOut` Kullanmalıyız? (Referansla Aktarım)
+# Büyük Tablolarda Neden `InOut` Tercih Edilir?
 
-Devasa bir `Array of UDTs` yapısını bloğun `Input` bacağına bağlarsak, PLC her taramada (saniyede yüzlerce kez) tüm tabloyu kopyalamak zorunda kalır ve yavaşlar.
-`InOut` kullanıldığında veri kopyalanmaz, sadece hafıza adresi (referans) gösterilir. Hem CPU yorulmaz hem de blok içinden tabloya doğrudan yeni reçete **kaydedebilirsiniz (Save)**.
+Aşağıdaki sade örnekte tablo bloğun kendi `VAR` (Static) hafızasında tutulmuştur. Ancak reçete tablosu harici bir Global DB'de tutulup bloğa dışarıdan bağlanacaksa, devasa bir `Array of UDTs` yapısını `Input` yerine `InOut` bacağına bağlamak gerekir. `InOut` veriyi her taramada kopyalamak yerine sadece bellek adresini (referans) aktarır; hem CPU yorulmaz hem de blok içinden tabloya doğrudan kayıt (Save) yapılabilir.
 
 
 # Hayati Güvenlik: Dizi Sınır Kontrolü (Bounds Checking)
 
-Dizimiz `Array[1..5]` boyutundaysa ve operatör HMI'dan yanlışlıkla `0`, `-1` veya `9` girerse, PLC olmayan bir bellek adresine erişmeye çalışır ve **Area Length Error** (Programlama Hatası) fırlatır.
-**Altın Kural**: Bir diziyi dinamik bir indeksle (`Dizi[i]`) okumadan veya yazmadan önce mutlaka `(i >= 1) AND (i <= 5)` şartı doğrulanmalıdır.
+Dizimiz `Array[1..3]` boyutundaysa ve operatör HMI'dan yanlışlıkla `0`, `-1` veya `9` girerse, PLC olmayan bir bellek adresine erişmeye çalışır ve **Area Length Error** (Programlama Hatası) fırlatır.
+**Altın Kural**: Bir diziyi dinamik bir indeksle (`Dizi[i]`) okumadan veya yazmadan önce mutlaka `(i >= 1) AND (i <= 3)` şartı doğrulanmalıdır.
 
 
 # EX: REÇETE SEÇİCİ

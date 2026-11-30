@@ -41,4 +41,4 @@ END_IF;
 
 # Good-to-know:
 
-1- PLC'lerdeki 32-bit REAL sayıların ondalık hassasiyet (Floating Point Precision) sınırları yüzünden haftalarca kapanmadan çalışan bir makinede küsurat sapmaları birikebilir. Bunu önlemek için, örneğin her 1.000.000 döngüde bir `#t_rSum` değerini klasik FOR döngüsüyle sıfırdan hesaplatıp tazelemek (Kalibrasyon Taraması) endüstri standardıdır.
+1- Büyük dizilerde performans için her turda FOR dönmek yerine **Running Sum** (`Toplam := Toplam - EskiVeri + YeniVeri`) optimizasyonu kullanırsan, 32-bit REAL hassasiyet sınırları yüzünden uzun vadede küsurat sapmaları birikebilir. Bu yaklaşımda periyodik olarak (örneğin her 1.000.000 döngüde bir) toplamı klasik FOR döngüsüyle sıfırdan tazelemek endüstri standardıdır.

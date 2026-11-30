@@ -14,10 +14,12 @@
 
 1- 4-20mA "Kopuk Kablo" (Wire Break) Teşhisi: Eğer sensörün 4-20mA çıkışlıysa, PLC'nin analog kartı 4mA akım gördüğünde 0 değerini üretir, 20mA gördüğünde 27648 üretir.
 Peki ya kablo koparsa veya sensör bozulursa? Akım 0mA'e düşer. Bu durumda PLC negatif bir değer (yaklaşık -6912) okur!
-Bunu koda şöyle bir güvenlik duvarı (Alarm) olarak eklemelisin:
+Bunu koda şöyle bir güvenlik duvarı (Alarm) olarak eklemeliyiz:
 
-IF #i_rNormValue < -100.0 THEN
+IF #i_iRawValue < -500 THEN
     #q_bFaultAlarm := TRUE;
     #t_rSafeNorm := 0.0; // Sistemi korumaya al.
 ELSE
+    #q_bFaultAlarm := FALSE;
     // NORM_X ve SCALE_X kodları buraya yazılır.
+END_IF;

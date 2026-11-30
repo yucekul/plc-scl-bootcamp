@@ -78,8 +78,8 @@ END_CASE;
 
 # Good-to-know:
 
-1- Bir makine hata verdiğinde kodun çalışmasını (PLC taramasını) öylece durduramazsın. Makineyi, tüm valflerin kapandığı, motorların durduğu ve sadece kırmızı alarmların yandığı özel bir Hata Adımına (Error State) yönlendirmek zorundasın. Eğer sadece #Adim_No'yu olduğu yerde dondurursan, motor ileri gitmeye zorlanmaya devam edebilir.
+1- Bir makine hata verdiğinde kodun çalışmasını (PLC taramasını) öylece durduramayız. Makineyi, tüm valflerin kapandığı, motorların durduğu ve sadece kırmızı alarmların yandığı özel bir Hata Adımına (Error State) yönlendirmek zorundayız. Eğer sadece #Adim_No'yu olduğu yerde dondurursak, motor ileri gitmeye zorlanmaya devam edebilir.
 
-2- Bazı büyük vanaların (örneğin buhar vanaları) açılması kış aylarında 10 saniye, yaz aylarında 4 saniye sürebilir. Limitleri çok daraltırsan (Örn: 5 saniye), makine kışın sürekli sahte arıza verir. Tolerans sürelerini (PT) sabit yazmak yerine HMI ekranından girilebilir bir değişkene (#i_Vana_Acma_Toleransi) bağlamalısın.
+2- Bazı büyük vanaların (örneğin buhar vanaları) açılması kış aylarında 10 saniye, yaz aylarında 4 saniye sürebilir. Limitleri çok daraltırsan (Örn: 5 saniye), makine kışın sürekli sahte arıza verir. Tolerans sürelerini (PT) sabit yazmak yerine HMI ekranından girilebilir bir değişkene (#i_Vana_Acma_Toleransi) bağlamalıyız.
 
-3- Operatörler makinenin neden beklediğini anlamazlar. ton_Adim_Suresi.ET (Geçen Zaman) çıkışını INT/DINT'e çevirip ekrana yansıtırsan, operatör ekranda "Sensör Bekleniyor... 3.2s / 5.0s" şeklinde bir bar veya geri sayım görür. Bu, makinenin kalitesini devasa oranda artırır. 
+3- Operatörler makinenin neden beklediğini anlamazlar. ton_Adim_Suresi.ET (Geçen Zaman) çıkışını INT/DINT'e çevirip ekrana yansıtırsak, operatör ekranda "Sensör Bekleniyor... 3.2s / 5.0s" şeklinde bir bar veya geri sayım görür. Bu, makinenin kalitesini devasa oranda artırır. 

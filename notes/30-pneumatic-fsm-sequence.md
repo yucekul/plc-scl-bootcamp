@@ -49,7 +49,7 @@ CASE #stat_iState OF
         // B Valfinin enerjisini keseriz, mekanik yay silindiri geri çeker.
         #q_bValveB := FALSE;
         
-        // Geçiş Şartı: B silindiri başarıyla geri dönüp A0 sensörüne çarptı mı?
+        // Geçiş Şartı: B silindiri başarıyla geri dönüp B0 sensörüne çarptı mı?
         IF #i_bLimB0 THEN
             #stat_iState := 40;
         END_IF;
@@ -74,3 +74,5 @@ END_CASE;
 # Good-to-know:
 
 1- Silindir saniyede 1 metre hızla demire çarptığında (strok sonu), mekanik sarsıntıdan dolayı üzerindeki manyetik (Reed) sensör milisaniyeler içinde 1-0-1-0 yapar. Eğer arka arkaya çok hızlı geçen iki adımın varsa, bu titreme sistemin yanlışlıkla iki adım birden atlamasına (Double-step) sebep olabilir. Sensör girişlerini Debounce (TON) filtresinden geçirmeden asla CASE bloğuna sokmuyoruz!
+
+2- Bu örnekte öğrenme kolaylığı için valf çıkışları doğrudan CASE adımları içinde yazılmıştır. Daha büyük makinelerde çıkışların asılı kalma riskini sıfırlamak için 17. günde öğrendiğimiz "Çıkışları CASE dışında atama" veya 38. gündeki "Default-Off" deseni tercih edilmelidir.

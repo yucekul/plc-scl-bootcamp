@@ -130,7 +130,7 @@ END_CASE;
 
 # Good-to-know:
 
-1- Endüstriyel makinelerde komutlar eşit ağırlıkta değildir. Değişmez hiyerarşi şu sıradadır:Acil Stop / Error > Güvenlik Kapısı > Pause > Cycle Stop > Resume / Start. Aynı PLC taramasında hem bir kritik hata biti hem de Resume sinyali `TRUE` gelirse, makine asla yürüyememelidir. Bu yüzden global arıza yakalama bloğu her zaman `CASE` bloğunun en üstünde yer alır ve diğer tüm durumları tek hamlede ezer.
+1- Endüstriyel makinelerde komutlar eşit ağırlıkta değildir. Değişmez hiyerarşi şu sıradadır: Acil Stop / Error > Güvenlik Kapısı > Pause > Cycle Stop > Resume / Start. Aynı PLC taramasında hem bir kritik hata biti hem de Resume sinyali `TRUE` gelirse, makine asla yürüyememelidir. Bu yüzden global arıza yakalama bloğu her zaman `CASE` bloğunun en üstünde yer alır ve diğer tüm durumları tek hamlede ezer.
 
 2- Çıkışları her zaman iki sınıfa ayırmalıyız: Enerji kesildiğinde durması gereken tehlikeli hareketler (Motor, Pres, Isıtıcı -> Pause'da kesilir) ve Enerji kesildiğinde tehlike yaratacak tutucular (Clamp, Vakum, Fren -> Pause'da korunur).
 
@@ -138,4 +138,4 @@ END_CASE;
 
 4- Operatör makineyi 20. adımda `PAUSE` yapıp güvenlik kapısını açtığında, içerideki sıkışmış bir parçayı eliyle çıkarmış veya bir pistonu manuel olarak itmiş olabilir. Kapıyı kapatıp `Resume` bastığında makine körlemesine 20. adımdan devam ederse mekanik çarpışma yaşanır. Kritik makinelerde `PAUSE` ile `RUN` arasına kısa bir `UNHOLDING` (Devama Hazırlık) ara durumu konur. Bu adımda önce pnömatik hat basıncı geri verilir, ardından mevcut adımın ön şart sensörlerinin hâlâ yerli yerinde olup olmadığı doğrulanır; sensörler bozulmuşsa Resume reddedilir ve makine `RESETTING` (Home) istemeye zorlanır.
 
-5- Eğer 15 saniyelik bir yapıştırma veya ısıtma adımının 12. saniyesinde güvenlik kapısı açılıp PAUSE olursa, standart TON kullandığında süre sıfırlanır ve Resume sonrası parça fazladan 15 saniye daha baskıda kalarak yanar/ezilir. Proses bekleme zamanlayıcılarını TONR (kalıcı zamanlayıcı) ile kurup sadece adım değişiminde veya IDLE/ERROR durumlarında R bacağından sıfırlamak bu kalite hatasını tamamen ortadan kaldırır.
+5- Eğer 15 saniyelik bir yapıştırma veya ısıtma adımının 12. saniyesinde güvenlik kapısı açılıp PAUSE olursa, standart TON kullandığında süre sıfırlanır ve Resume sonrası parça fazladan 15 saniye daha baskıda kalarak yanar/ezilir. Bu örnekte kalan süreyi standart TON üzerinden manuel hesaplayarak çözdük (`#stat_tWashRem`); alternatif olarak doğrudan **TONR (kalıcı zamanlayıcı)** kullanıp sadece adım değişiminde veya IDLE/ERROR durumlarında `R` bacağından sıfırlamak da bu kalite hatasını tamamen ortadan kaldırır.

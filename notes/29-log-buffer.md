@@ -38,6 +38,6 @@ END_IF;
 
 1- Log Buffer DB'sini kesinlikle Retain (Kalıcı) yapmalıyız. Yoksa operatör hafta sonu şalteri kapattığında fabrikanın tüm üretim geçmişi silinir. Ancak her CPU'nun kalıcı hafızası kısıtlıdır (Örn: S7-1200'lerde genellikle 10 KB veya 14 KB civarıdır). İçinde String ve DTL olan büyük UDT'lerden 10.000 elemanlı dizi açıp Retain yapmaya çalışırsak PLC projeyi yüklemeyi reddeder. (Eğer binlerce kayıt tutmak gerekiyorsa, bunu PLC'de değil SCADA/SQL tarafında yapmalıyız).
 
-2- Eğer kodun başında "Eğer indeks 0 ise 1 yap" gibi bir güvenlik koymazsak, ilk kayıtta PLC 0 numaralı çekmeceye (dizi 1..100 tanımlı olduğu için) yazmaya çalışır ve anında STOP'a düşer.
+2- Büyük tablolarda Shift Register yerine **Circular Buffer (Dairesel Tampon / Pointer)** mimarisine geçersen, kodun başında "Eğer indeks 0 ise 1 yap" şeklinde bir sınır güvenliği koymalısın. Aksi halde ilk kayıtta PLC 0 numaralı indekse (dizi 1..100 tanımlı olduğu için) yazmaya çalışır ve Area Length Error ile STOP'a düşer.
 
-3- HMI tarafında bu Buffer'ı bir tablo olarak göstereceksek, operatör tablonun en üstünde her zaman "En son üretileni" görmek ister. SCADA yazılımları bu Dairesel Buffer yapısını doğrudan destekler; SCADA'ya sadece Dizinin başlangıç adresini ve senin Pointer'ını (İndeksi) verirsin, o tabloyu tarihe göre otomatik olarak yukarıdan aşağıya (sıralı) dizer.
+3- Circular Buffer (Pointer) yapısını HMI/SCADA tarafında tablo olarak göstereceğimizde, SCADA'ya dizinin başlangıç adresini ve aktif Pointer indeksini vererek en son üretilen kaydın en üstte sıralanmasını sağlayabiliriz.

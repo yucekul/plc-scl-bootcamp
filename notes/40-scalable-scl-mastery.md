@@ -47,7 +47,7 @@ FOR #t_i := 1 TO #c_iZoneCount DO
         #stat_aLatched[#t_i] := FALSE;
     END_IF;
     
-    // D. ÇIKIŞ AKTARIMI, SAYIM VE HMI ALARM PAKETLEME (GÜN 33: SHL + OR)
+    // D. ÇIKIŞ AKTARIMI, SAYIM VE HMI ALARM PAKETLEME (GÜN 37: SHL + OR)
     #q_aZoneFault[#t_i] := #stat_aLatched[#t_i];
     
     IF #stat_aLatched[#t_i] THEN

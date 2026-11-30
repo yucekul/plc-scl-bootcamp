@@ -19,7 +19,7 @@ END_IF;
 IF NOT #iq_stValve.bError THEN
     IF #iq_stValve.bCmdOpen AND NOT #iq_stValve.bSensorOpened THEN
         #q_bPhysicalOut := TRUE;
-    ELSIF #iq_stValve.bCmdClose THEN
+    ELSIF #iq_stValve.bCmdClose OR #iq_stValve.bSensorOpened THEN
         #q_bPhysicalOut := FALSE;
     END_IF;
 ELSE
@@ -30,4 +30,4 @@ END_IF;
 
 # Good-to-know:
 
-1- Ekrana (Siemens HMI veya SCADA) tag eklerken her motor için 5'er tag'den toplam 250 tag tanımlamak zorunda kalırsın. Ancak PLC'de UDT kullanırsan, HMI'da da bu UDT'yi (HMI User Data Type) oluşturup, ekran sayfasına (Faceplate) tek bir tag bağlayarak 50 motoru aynı sayfadan kontrol edebilirsin.
+1- Ekrana (Siemens HMI veya SCADA) tag eklerken her motor için 5'er tag'den toplam 250 tag tanımlamak zorunda kalırız. Ancak PLC'de UDT kullanırsak, HMI'da da bu UDT'yi (HMI User Data Type) oluşturup, ekran sayfasına (Faceplate) tek bir tag bağlayarak 50 motoru aynı sayfadan kontrol edebiliriz.

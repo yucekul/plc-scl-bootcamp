@@ -64,4 +64,4 @@ END_IF;
 
 2- Eğer barkod eksik veya hatalı basılmışsa (örneğin ayırıcı olan _ işareti yoksa), FIND komutu 0 değerini üretir.0 değerini doğrudan MID komutunun parametresine verirseniz, PLC geçersiz adres okumaya çalışır ve işlemci alarm günlüğüne "Length of string exceeded" hatası kaydeder. MID çalıştırmadan önce FIND > 0 kontrolü yapmak zorunludur.
 
-3- Kameradan gelen REAL bir sayıda (örneğin "12.5") ondalık ayırıcı nokta (.) iken, TIA Portal sistem bölge ayarlarınız virgül (,) bekliyor olabilir. VAL_STRG komutunun ondalık basamak ayarı format parametresiyle (FORMAT := 16#0001 vb.) sabitlenmelidir; aksi takdirde 12.5 sayısı PLC'de 125 veya 0 olarak okunur.
+3- Kameradan gelen REAL bir sayıda (örneğin "12.5") ondalık ayırıcı nokta (.) iken, TIA Portal sistem bölge ayarlarınız virgül (,) bekliyor olabilir. Metni sayıya çeviren **STRG_VAL** komutunun ondalık ayırıcı ayarı `FORMAT` parametresiyle sabitlenmelidir; aksi takdirde `"12.5"` metni PLC'de yanlış veya 0 olarak okunur.

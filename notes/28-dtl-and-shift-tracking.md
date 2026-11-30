@@ -48,6 +48,6 @@ END_IF;
 
 1- Zaman kontrolleri daima "Eski durum / Yeni durum" (Yükselen Kenar - R_TRIG) ile yapılmalıdır.
 
-2- `RD_LOC_T` fonksiyonunun doğru çalışması için TIA Portal'da Device Configuration -> CPU Properties -> Time of Day sekmesine gidip bulunduğun ülkenin saat dilimini (Timezone) seçmen gerekir. Eğer seçmezsen RD_LOC_T bloğu sana saati yanlış verecektir.
+2- `RD_LOC_T` fonksiyonunun doğru çalışması için TIA Portal'da Device Configuration -> CPU Properties -> Time of Day sekmesine gidip bulunduğumuz ülkenin saat dilimini (Timezone) seçmemiz gerekir. Eğer seçmezsen RD_LOC_T bloğu bize saati yanlış verecektir.
 
 3- Panodaki operatör ekranının (HMI) kendi saati, zamanla PLC'nin saatinden kayar. Genellikle PLC projesine bir "Area Pointer" (Date/Time) eklenir ve ekran kendi saatini düzenli olarak PLC'nin RD_LOC_T verisinden çekip eşitler. Böylece fabrikadaki tüm makineler aynı saniyede çalışır.

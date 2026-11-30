@@ -5,7 +5,7 @@ Sıcaklık veya seviye gibi fiziksel değerler saniyeler içinde aniden 50 derec
 
 # EWMA (Exponentially Weighted Moving Average) Mantığı
 
-Filtrenin bir "Yumuşatma Çarpanı" (Alpha, \alpha) vardır. \alpha değeri 0.0 ile 1.0 arasındadır.
+Filtrenin bir "Yumuşatma Çarpanı" (Alpha, α) vardır. α değeri 0.0 ile 1.0 arasındadır.
 
 // 1. GÜVENLİK: Alpha çarpanını 0.0 ile 1.0 arasına sıkıştır.
 // Yanlışlıkla 5.0 gibi bir değer girilirse formül patlar ve sistem kararsızlaşır.
@@ -29,6 +29,6 @@ ELSE
     // EWMA formülü buraya yazılır.
 END_IF;
 
-3- Sıcaklık (Zaten yavaş değişir): Alpha'yı büyük tutabilirsin (0.2 - 0.5 arası).
-Su Seviyesi (Dalgalanır): Alpha'yı biraz daha düşürebilirsin (0.05 - 0.1).
-Basınç (Çok hızlı ve gürültülüdür): Alpha'yı çok çok düşük tutmalısın (0.01 - 0.05).
+3- Sıcaklık (Zaten yavaş değişir): Alpha'yı büyük tutabiliriz (0.2 - 0.5 arası).
+Su Seviyesi (Dalgalanır): Alpha'yı biraz daha düşürebiliriz (0.05 - 0.1).
+Basınç (Çok hızlı ve gürültülüdür): Alpha'yı çok çok düşük tutmalıyız (0.01 - 0.05).

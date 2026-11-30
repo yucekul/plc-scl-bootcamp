@@ -3,6 +3,11 @@
 Koşul **DOĞRU (TRUE)** olduğu sürece döner. Önce koşula bakar, doğruysa içeri girer. Koşul baştan yanlışsa hiç dönmeyebilir.
 
 
+# REPEAT ... UNTIL (Kadar Tekrarla) Döngüsü
+
+Koşul kontrolünü döngünün **sonunda** yapar; bu yüzden koşul baştan sağlansa bile içerideki kod **en az 1 kez** mutlaka çalışır. `WHILE` koşul `TRUE` iken döner, `REPEAT` ise `UNTIL` koşulu `TRUE` olunca durur.
+
+
 # EX: SEARCH VALUE
 
 // 1. BAŞLANGIÇ AYARLARI (SIFIRLAMA)
@@ -47,33 +52,4 @@ END_IF;
 
 # Good-to-know:
 
-1- "Su 100 derece olana kadar bekle" mantığını WHILE içine yazarsan, suyun 100 derece olması dakikalar süreceği için PLC'nin Watchdog'u (150ms) anında patlar. Döngüler sadece matematiksel ve dizisel (Array) hesaplamalar içindir; fiziksel zamanı beklemek için 17. Günde gördüğümüz State Machine (CASE) yapısı kullanılır.
-
 2- Clean Code, sadece bir maksimum indeks sınırlamasıyla FOR döngüsü kullanıp, aranan değer bulunduğunda EXIT ile çıkmak WHILE kullanmaktan çok daha güvenlidir.
-
-
-# The Code:
-
-#t_i := 1;
-#t_bFound := FALSE;
-#q_bTimeout := FALSE;
-#q_iFoundAt := 0;
-
-WHILE (NOT #t_bFound) AND (#t_i <= 100) DO
-    
-    IF #i_aDataBox[#t_i] = #i_iTarget THEN
-        #t_bFound := TRUE;
-    ELSE
-        #t_i := #t_i + 1;
-    END_IF;
-    
-END_WHILE;
-
-IF #t_bFound THEN
-    #q_iFoundAt := #t_i;
-    
-ELSIF #t_i > 100 THEN
-    #q_iFoundAt := 0;
-    #q_bTimeout := TRUE;
-    
-END_IF;

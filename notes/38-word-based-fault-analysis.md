@@ -43,4 +43,6 @@ END_IF;
 
 # Good-to-know:
 
-Eğer makinede 16 değil, 320 tane alarm varsa 20 tane farklı Alarm Word oluşturup kodunu çorbaya çevirmiyoruz. Bunun yerine Data Block'ta Array[1..20] of Word oluşturuyoruz. Bu diziyi de HMI'a "Tetikleyici Dizi (Trigger Array)" olarak tek kalemde bağlıyoruz. 320 alarmı sadece 2 saniyede SCADA'ya aktarmış oluruz.
+1- `#q_bMachineHalt` çıkışı bu örnekte mühürlü (latched) çalıştığı için bu blok **Function Block (FB)** olarak tasarlanmalıdır (tercihen dahili bir `#stat_bMachineHalt` üzerinden). Aynı kod **FC** içinde yazılacaksa `#q_bMachineHalt` mutlaka `InOut` (`#iq_bMachineHalt`) yapılmalıdır; aksi halde `Output` hafıza tutamaz.
+
+2- Eğer makinede 16 değil, 320 tane alarm varsa 20 tane farklı Alarm Word oluşturup kodu karmaşıklaştırmıyoruz. Bunun yerine Data Block'ta `Array[1..20] of Word` oluşturup HMI'a "Tetikleyici Dizi (Trigger Array)" olarak tek kalemde bağlıyoruz.

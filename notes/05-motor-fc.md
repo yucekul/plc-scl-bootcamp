@@ -40,30 +40,3 @@ END_IF;
 1- NC (Normalde Kapalı) Mantığına Alış: Sahadaki Stop butonları, Termikler, Acil Stoplar, Sınır Şalterleri daima Normalde Kapalı (NC) olarak kablolanır (Kablo koparsa sistem kendini hemen durdursun diye). Bu nedenle PLC'ye hiçbir sorun yokken sürekli TRUE sinyali gelir. SCL yazarken kafa karışıklığını önlemek için sinyalin kopması anını IF NOT i_Termik şeklinde kontrol etmeyi refleks haline getirmelisin.
 
 2- iq_Motor_Kontaktörü := (... OR iq_Motor_Kontaktörü) satırına dikkat et. TIA Portal'da bir Output değişkenini kendi içinde okumak mümkündür ancak bazı eski PLC'lerde veya belirli ayarlar aktifken bu hata verebilir. Motor mühürlemesinde kendi değerini okuman gerektiği için bu bacağı InOut yapmak her zaman en profesyonel standarttır.
-
-
-# The Code:
-
-#iq_bFaultState := (#i_bThermalFault OR #iq_bFaultState) AND NOT #i_bResetBtn;
-#q_bFaultLamp := #iq_bFaultState;
-
-IF #iq_bFaultState THEN
-    #iq_bMotorState := FALSE;
-    
-ELSE
-    IF #i_iMode = 0 THEN
-        #iq_bMotorState := FALSE;
-        
-    ELSIF #i_iMode = 1 THEN
-        #iq_bMotorState := (#i_bStartBtn OR #iq_bMotorState) AND NOT #i_bStopBtn;
-        
-    ELSIF #i_iMode = 2 THEN
-        #iq_bMotorState := #i_bSensor;
-        
-    ELSE
-        #iq_bMotorState := FALSE;
-    END_IF;
-    
-END_IF;
-
-#q_bMotorRun := #iq_bMotorState;

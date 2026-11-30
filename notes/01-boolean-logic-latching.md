@@ -4,7 +4,7 @@
 
 **OR (OR)**: Paralel bağlantı (Koşullardan biri sağlansa yeter).
 
-**NOT (NOT veya !)**: Kapalı kontak / Tersleme (Sinyalin zıttı).
+**NOT**: Kapalı kontak / Tersleme (Sinyalin zıttı).
 
 **XOR (XOR)**: Özel VEYA (Sadece biri TRUE ise çıkış verir, ikisi de TRUE veya FALSE ise çıkış vermez).
 
@@ -36,8 +36,3 @@ END_IF;
 3- Cycle, yukarıdan aşağıya çalışıyor, en alttaki satır öncelikli.
 
 4- NC ve NO buton kullanımına dikkat (Reelde stop için NC buton kullanımı yaygın).
-
-
-# The Code:
-
-#iq_bRun := (#i_bStart OR #iq_bRun) AND NOT #i_bStop;

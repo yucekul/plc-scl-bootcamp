@@ -1,6 +1,6 @@
 # IF ELSIF ELSE
 
-Eğer şu olursa bunu yap, o olmazsa buna bak, hiçbiri olmazsa şunu yap" demenin yoludur.
+"Eğer şu olursa bunu yap, o olmazsa buna bak, hiçbiri olmazsa şunu yap" demenin yoludur.
 
 IF #i_iMode = 0 THEN
     // Mod 0: Stop (Sistem durur)
@@ -30,23 +30,3 @@ END_IF;
 1- Her IF bloğu mutlaka END_IF; ile kapatılmalıdır.
 
 2- IF - ELSIF - ELSE bloğu yukarıdan aşağıya doğru okunur. PLC doğru olan ilk koşulu bulduğunda o bloğun içindeki işlemi yapar ve diğer seçeneklerin hiçbirine bakmadan doğrudan END_IF sonrasına atlar.
-
-
-# The Code:
-
-IF #i_iMode = 0 THEN
-    #q_bMotorRun := FALSE;
-    #q_bError := FALSE;
-
-ELSIF #i_iMode = 1 THEN
-    #q_bMotorRun := TRUE;
-    #q_bError := FALSE;
-
-ELSIF #i_iMode = 2 THEN
-    #q_bMotorRun := #i_bAutoSensor;
-    #q_bError := FALSE;
-
-ELSE
-    #q_bMotorRun := FALSE;
-    #q_bError := TRUE; 
-END_IF;

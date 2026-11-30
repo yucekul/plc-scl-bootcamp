@@ -2,7 +2,7 @@
 
 **Input (IN)**: Kod içinde inputa değer atanamıyor.
 
-**Output (OUT)**: Denklemin sağ tarafında kullanılamıyor.
+**Output (OUT)**: FC içinde sadece yazma amaçlı kullanılır; denklemin sağ tarafında okunmamalıdır (mühürleme için InOut kullanılır).
 
 **InOut (IN_OUT)**: Mühürleme devreleri için kullanılabilir( %M veya DB'den bir referans değeri alır, hafıza için her zaman buna ihtiyacımız var).
 
@@ -34,17 +34,3 @@ END_IF;
 # Good-to-know:
 
 1- Çıkışları (Output) Açık Bırakma Tehlikesi: Bir FC içinde Output bacağı tanımladıysan, kodun her senaryosunda (her IF, ELSIF, ELSE durumunda) o Output'a bir değer (TRUE veya FALSE) atamak zorundasın. Eğer bir şarta değer atamayı unutursan (örneğin sadece IF yazıp ELSE yazmazsan), o Output rastgele davranır veya son halinde takılı kalır. Buna SCL'de "Output Initialization Error" denir.
-
-
-# The Code:
-
-IF NOT #i_bInterlock THEN
-    #iq_bValveState := FALSE; 
-    #q_bError := TRUE;        
-
-ELSE
-    #q_bError := FALSE;
-    #iq_bValveState := (#i_bOpenBtn OR #iq_bValveState) AND NOT #i_bCloseBtn;
-END_IF;
-
-    #q_bValveOut := #iq_bValveState;

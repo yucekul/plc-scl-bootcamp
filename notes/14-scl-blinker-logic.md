@@ -37,4 +37,4 @@ Timer_OFF süresini bitirdiği (Q = TRUE) o milisaniyede, Timer_ON'un IN bacağ�
 
 # Good-to-know: 
 
-1- PLC'de Timer'lar daima her tarama döngüsünde güncellenmek zorundadır. Onları IF içine hapsedersen, süreleri "donar" ve flaşörün kilitlenir.
+1- PLC'de Timer'lar daima her tarama döngüsünde güncellenmek zorundadır. Onları IF içine hapsedersek, süreleri "donar" ve flaşörün kilitlenir.

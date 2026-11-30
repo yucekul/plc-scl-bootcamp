@@ -58,4 +58,4 @@ END_CASE;
 
 # Good-to-know: 
 
-1- Bir SCADA veya HMI paneli tasarlarken, PLC'deki ENUM text'lerini ekranla senkronize edebilirsin. Böylece SCADA ekranındaki "Makine Durumu" kutusunda sayılar değil, otomatik olarak senin yazdığın ENUM kelimeleri yazar.
+1- Bir SCADA veya HMI paneli tasarlarken, PLC'deki adım sayılarını (0, 10, 20...) HMI tarafında bir **Text List** ile eşleştirebiliriz. Böylece operatör ekranındaki "Makine Durumu" kutusunda sayılar değil, okunabilir durum metinleri (IDLE, FILL, MIX...) görünür.

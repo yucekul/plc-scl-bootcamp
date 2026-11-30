@@ -48,6 +48,6 @@ VAL_STRG(IN     := #i_iSerialNumber,
 # Good-to-know:
 
 1- VAL_STRG komutu bir sayıyı metne çevirirken, sayının eksi (-) veya artı (+) olma ihtimaline karşı baş tarafına (ilk karaktere) görünmez bir boşluk (Space) koyabilir. Barkod yazıcısı "PRD_ 105" şeklinde bir boşluk görürse barkodu basmayabilir veya sistem hatası verebilir.
-VAL_STRG'den çıkan metnin içinde boşluk varsa (Örn: FIND(IN:=' ')), o boşluğu temizlemek (kırpmak) için 21. günde öğrendiğimiz RIGHT veya MID komutunu kullanarak saf metni filtrelemelisin.
+VAL_STRG'den çıkan metnin içinde boşluk varsa (Örn: `FIND(IN1 := #t_sSerial, IN2 := ' ')`), o boşluğu temizlemek için 26. günde öğrendiğimiz RIGHT veya MID komutunu kullanarak saf metni filtrelemeliyiz.
 
-2- Geçici birleştirme değişkenlerini her zaman ihtiyacın olan maksimum uzunlukta kısıtlamalısın (Örn: String[20], String[40] gibi).
+2- Geçici birleştirme değişkenlerini her zaman ihtiyacın olan maksimum uzunlukta kısıtlamalıyız (Örn: String[20], String[40] gibi).

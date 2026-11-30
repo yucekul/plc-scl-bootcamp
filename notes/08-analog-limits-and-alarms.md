@@ -19,4 +19,4 @@
 
 # Good-to-know:
 
-1- Sahada bazen bir sensörün yanından yüksek akımlı bir motor kablosu geçer ve 1 milisaniyeliğine sıcaklığı 500°C okutur. Saniyenin binde biri süren bu "elektriksel gürültü" yüzünden makineyi durdurmamalısın. Bir limit aşıldığında alarm vermeden önce mutlaka bir gecikme süresi (Timer - TON) koymalısın (örneğin 2 saniye).
+1- Sahada bazen bir sensörün yanından yüksek akımlı bir motor kablosu geçer ve 1 milisaniyeliğine sıcaklığı 500°C okutur. Saniyenin binde biri süren bu "elektriksel gürültü" yüzünden makineyi durdurmamalısın. Bir limit aşıldığında alarm vermeden önce mutlaka bir gecikme süresi (Timer - TON) koymalıyız (örneğin 2 saniye).

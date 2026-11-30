@@ -39,6 +39,6 @@ TON (Çekmede Gecikmeli Zamanlayıcı), endüstride en çok kullanılan timer'd�
 
 # Good-to-know:
 
-1- Dışarıdan (HMI ekranından) gelen süreler genelde INT veya DINT (milisaniye cinsinden) gelir. Bunu timer'a bağlamak için DINT_TO_TIME(HMI_Deger) fonksiyonunu kullanmalısın.
+1- Dışarıdan (HMI ekranından) gelen süreler genelde INT veya DINT (milisaniye cinsinden) gelir. Bunu timer'a bağlamak için DINT_TO_TIME(HMI_Deger) fonksiyonunu kullanmalıyız.
 
-2- Parazit engelleme mantığı (Histerezis) TON ile yapılır. Bir seviye sensörü suyu "Gördü/Görmedi" diye dalgalanıyorsa, 2-3 sn timer saydırdıktan sonra çıkış verilebilir.
+2- Parazit engelleme mantığı (Debounce) TON ile yapılır. Bir seviye sensörü suyu "Gördü/Görmedi" diye dalgalanıyorsa, 2-3 sn timer saydırdıktan sonra çıkış verilebilir.

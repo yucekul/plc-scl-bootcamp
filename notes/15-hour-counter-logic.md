@@ -62,4 +62,4 @@ END_IF;
 
 1- Bazı HMI panellerinde operatörler saati ve dakikayı ayrı görmek istemez. Tek bir ekranda "45.5 Saat Çalıştı (45 Saat 30 Dakika)" görmek isterler. Şu matematiksel formülle, sayaçtan çıkan verileri tek bir ondalıklı değere çevirip SCADA'ya yollayabiliriz:
 // Toplam dakikayı (Saat*60 + Dakika) bulup, 60.0'a bölersek ondalıklı (REAL) saati buluruz!
-#q_HMI_Ondalikli_Saat := DINT_TO_REAL( (#s_Saat * 60) + INT_TO_DINT(#s_Dakika) ) / 60.0;
+#q_HMI_Ondalikli_Saat := DINT_TO_REAL( (#stat_diHours * 60) + INT_TO_DINT(#stat_iMinutes) ) / 60.0;

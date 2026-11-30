@@ -33,11 +33,8 @@ END_FOR;
 
 # Good-to-know:
 
- 1- PLC'lerde (özellikle OB1 tarama süresi/Cycle Time) çok uzun FOR döngüleri (örn: 10.000 dönüş) yazmak CPU'yu yorar ve Watchdog hatası verdirip PLC'yi durdurabilir (STOP modu). Endüstride döngüler genellikle 100-200 elemanı geçmez.
+1- PLC, FOR döngüsünün tamamını tek bir tarama döngüsü (Cycle) içinde bitirmeden alt satıra geçmez. Çok büyük döngüler (örneğin 10.000+ dönüş) CPU'yu yorar ve "Cycle Time Exceeded" (Watchdog) hatası vererek PLC'yi STOP moduna düşürür. Endüstride döngüler genellikle 100-200 elemanı geçmez.
 
- 2- FOR döngüsünün sayacı olan #i değişkeni geçmişten bir değer taşımaz; her PLC taramasında baştan sayar. Bu yüzden #i değişkenini her zaman bloğun Temp (Geçici) hafızasında ve INT (veya DINT) tipinde tanımlamalısın. Asla Static veya Global DB harcama.
+2- FOR döngüsünün sayacı olan `#t_iIndex` değişkeni geçmişten bir değer taşımaz; her PLC taramasında baştan sayar. Bu yüzden sayacı her zaman bloğun Temp (Geçici) hafızasında ve INT (veya DINT) tipinde tanımlamalıyız; asla Static veya Global DB harcamalıyız.
 
-
- 3- PLC, FOR döngüsünün tamamını tek bir tarama döngüsü (aynı milisaniye) içinde bitirmeden alt satıra geçmez. Eğer döngüyü çok büyük yaparsan (örneğin 1'den 1.000.000'a kadar), PLC işlemi vaktinde bitiremez ve "Cycle Time Exceeded" (Watchdog) hatası vererek tüm fabrikayı durdurur!
-
- 4- Toplamı for döngüsünün üzerine yazmazsan, PLC her milisaniyede eski toplamın üzerine yeni sıcaklıkları eklemeye devam eder ve sayı saniyeler içinde milyonlara ulaşır.
+3- Sayaç veya toplam değişkenini (`#q_iOpenValveCount := 0;`) FOR döngüsünün hemen üstünde sıfırlamazsan, PLC her taramada eski değerin üzerine tekrar ekleme yapar ve sayı saniyeler içinde taşar.

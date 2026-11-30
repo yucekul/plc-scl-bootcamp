@@ -34,8 +34,8 @@ Bir dozajlama valfini (butona sadece anlık basılsa bile) tam olarak 5 saniye b
 
 # Good-to-know: 
 
-1- Sensör veya buton bozuksa, çok kısa titreşimler yapıyorsa sistemi nasıl korurum?" -> **TON** kullan.
+1- Sensör veya buton bozuksa, çok kısa titreşimler yapıyorsa sistemi nasıl korurum?" -> **TON** kullanmalıyız.
 
-2- Bir mekanizma durduktan sonra, onu destekleyen başka bir şey biraz daha çalışsın mı?" -> **TOF** kullan. (Soğutma fanı, taşıma bandı boşalana kadar dönen motor).
+2- Bir mekanizma durduktan sonra, onu destekleyen başka bir şey biraz daha çalışsın mı?" -> **TOF** kullanmalıyız. (Soğutma fanı, taşıma bandı boşalana kadar dönen motor).
 
-3- Kullanıcı sadece başlatsın, işlem süresine hiç müdahale edemesin, tam X saniye sürsün" -> **TP** kullan. (Dozaj pompası, otomatik kapı kilidi açma, kaynak robotu ateşleme süresi)
+3- Kullanıcı sadece başlatsın, işlem süresine hiç müdahale edemesin, tam X saniye sürsün" -> **TP** kullanmalıyız. (Dozaj pompası, otomatik kapı kilidi açma, kaynak robotu ateşleme süresi)

@@ -38,6 +38,6 @@ END_IF;
 
 # Good-to-know:
 
-1- Eğer kaydırmayı bir mekanik switch veya bant üzerindeki bir fotosel yapıyorsa, sensörün titremesi (anlık 0-1-0 dalgalanması) 1 saniye içinde diziyi 50 adım kaydırabilir. Tetiği mutlaka TON (gecikmeli) filtreden geçirerek net bir pulse (R_TRIG) ile almalısın.
+1- Eğer kaydırmayı bir mekanik switch veya bant üzerindeki bir fotosel yapıyorsa, sensörün titremesi (anlık 0-1-0 dalgalanması) 1 saniye içinde diziyi 50 adım kaydırabilir. Tetiği mutlaka TON (gecikmeli) filtreden geçirerek net bir pulse (R_TRIG) ile almalıyız
 
 2- Eğer 10.000 elemanlı bir FIFO yapıyorsan, her eleman çekildiğinde 10.000 elemanı 1 adım öne kaydırmak CPU tarama süresini (Watchdog) patlatabilir. Bu gibi durumlarda verileri yerinden oynatmak yerine; sadece "Okuma Noktası (Head Pointer)" ve "Yazma Noktası (Tail Pointer)" adı verilen iki #i değişkeni dairesel olarak kaydırılır. (Buna Circular Buffer / Ring Buffer denir).

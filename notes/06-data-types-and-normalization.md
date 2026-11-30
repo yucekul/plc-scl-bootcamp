@@ -45,22 +45,3 @@ Doğru hesap için PLC'ye sayıların REAL olduğunu belirtmelisin: Sonuc_REAL :
 2- Sabit Sayılarda Nokta Kullanımı: SCL'de bir formül yazarken sayı ondalıklı olmasa bile REAL bir işlem yapıyorsan sonuna .0 koymayı alışkanlık haline getir (Örn: Faktor * 10.0). Bu, PLC'nin "tip uyuşmazlığı" hatası vermesini engeller.
 
 3- NORM_X Sınır Taşması (Overflow Risk): Eğer sensör arızalanır veya kısa devre olursa, PLC'ye gelen değer 27648'i geçebilir (örneğin 30000). Bu durumda NORM_X sana 1.0'dan büyük bir oran (örn 1.08) verir. Bu yüzden analog okumaların altına veya üstüne genellikle bir limit kontrolü (IF Oran > 1.0 THEN Oran := 1.0) eklenir.
-
-
-# The Code:
-
-IF #i_iMax = #i_iMin THEN
-    #q_rNormOut := 0.0;
-    
-ELSE
-    #t_rResult := (INT_TO_REAL(#i_iRawValue) - INT_TO_REAL(#i_iMin)) / 
-                  (INT_TO_REAL(#i_iMax) - INT_TO_REAL(#i_iMin));
-    IF #t_rResult > 1.0 THEN
-        #q_rNormOut := 1.0;
-    ELSIF #t_rResult < 0.0 THEN
-        #q_rNormOut := 0.0;
-    ELSE
-        #q_rNormOut := #t_rResult;
-    END_IF;
-    
-END_IF;
