@@ -52,4 +52,4 @@ END_IF;
 
 # Good-to-know:
 
-2- Clean Code, sadece bir maksimum indeks sınırlamasıyla FOR döngüsü kullanıp, aranan değer bulunduğunda EXIT ile çıkmak WHILE kullanmaktan çok daha güvenlidir.
+1- Clean Code, sadece bir maksimum indeks sınırlamasıyla FOR döngüsü kullanıp, aranan değer bulunduğunda EXIT ile çıkmak WHILE kullanmaktan çok daha güvenlidir.
