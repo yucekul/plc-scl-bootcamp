@@ -11,7 +11,7 @@ Her modül, gerçek bir endüstriyel otomasyon problemini (sinyal gürültüsü,
 
 ---
 
-## Öne Çıkan Mühendislik Prensipleri
+## Öne Çıkan Prensipler
 
 - **Kapsülleme ve Modülerlik:** Global DB kirliliğini önleyen `FB` + `Multi-Instance` mimarisi ve `UDT` tabanlı veri paketleme.
 - **Deterministik Güvenlik:** Dizi sınır kontrolleri (*Bounds Checking*), `WHILE` Watchdog korumaları, kopuk kablo teşhisi ve `Default-Off` çıkış desenleri.
@@ -40,7 +40,7 @@ plc-scl-bootcamp/
 | 02 | Kenar Algılama (`R_TRIG`/`F_TRIG`) ve Toggle | [02-edges-toggle-button.md](notes/02-edges-toggle-button.md) |
 | 03 | `IF / ELSIF / ELSE` Karar Yapıları | [03-if-else-structures.md](notes/03-if-else-structures.md) |
 | 04 | FC Arayüz Bacakları (`IN`, `OUT`, `IN_OUT`, `TEMP`) | [04-fc-interface-pins.md](notes/04-fc-interface-pins.md) |
-| 05 | Modüler Motor Kontrol FC | [05-modular-fc.md](notes/05-modular-fc.md) |
+| 05 | Modüler Motor Kontrol FC | [05-motorr-fc.md](notes/05-motor-fc.md) |
 
 ### 2. Analog Sinyal İşleme
 | # | Konu | Not |
@@ -65,7 +65,7 @@ plc-scl-bootcamp/
 | # | Konu | Not |
 | :--- | :--- | :--- |
 | 17 | Diziler (`Array`) ve `FOR` Döngüsü | [17-arrays-and-for-loops.md](notes/17-arrays-and-for-loops.md) |
-| 18 | Dizi Toplama ve Ortalama | [18-array-sum-average.md](notes/18-array-sum-average.md) |
+| 18 | Dizi Toplama ve Ortalama | [18-array-sum-average-logic.md](notes/18-array-sum-average-logic.md) |
 | 19 | Dizi Min / Max Arama Algoritması | [19-array-min-max-search.md](notes/19-array-min-max-search.md) |
 | 20 | `WHILE` / `REPEAT` ve Watchdog Koruması | [20-while-repeat-watchdog.md](notes/20-while-repeat-watchdog.md) |
 | 21 | Dinamik Dizi İndeksleme (Basit Reçete) | [21-recipe-system.md](notes/21-recipe-system.md) |
@@ -80,7 +80,7 @@ plc-scl-bootcamp/
 | 26 | String Fonksiyonları ve Barkod Ayrıştırma | [26-strings-and-barcode-parsing.md](notes/26-strings-and-barcode-parsing.md) |
 | 27 | `CONCAT` ve `VAL_STRG` ile Barkod Üretimi | [27-string-concat-and-val-strg.md](notes/27-string-concat-and-val-strg.md) |
 | 28 | `DTL`, `RD_LOC_T` ve Vardiya Takibi | [28-dtl-and-shift-tracking.md](notes/28-dtl-and-shift-tracking.md) |
-| 29 | Üretim Log Tamponu (`Array of UDT` + FIFO) | [29-production-log-buffer.md](notes/29-production-log-buffer.md) |
+| 29 | Üretim Log Tamponu (`Array of UDT` + FIFO) | [29-log-buffer.md](notes/29-log-buffer.md) |
 
 ### 6. Durum Makineleri (FSM)
 | # | Konu | Not |
@@ -90,7 +90,7 @@ plc-scl-bootcamp/
 | 32 | Sabitler (`Constants`) ve Sihirli Sayılar | [32-enumerations-and-constants.md](notes/32-enumerations-and-constants.md) |
 | 33 | Adım Zaman Aşımı (Watchdog Timeout) | [33-state-machine-timeouts.md](notes/33-state-machine-timeouts.md) |
 | 34 | Çalışma Modları (`STOP` / `MANUEL` / `AUTO`) | [34-operating-modes-fsm.md](notes/34-operating-modes.md) |
-| 35 | Merkezi Adım Zamanlayıcısı (Shared Step Timer) | [35-centralized-step-timer-management.md](notes/35-centralized-step-timer-management.md) |
+| 35 | Merkezi Adım Zamanlayıcısı (Shared Step Timer) | [35-case-of-timer-management.md](notes/35-case-of-timer-management.md) |
 | 36 | `Pause`, Süre Dondurma, `Resume` ve `Error` | [36-fsm-pause-resume-error.md](notes/36-fsm-pause-resume-error.md) |
 
 ### 7. Bitwise ve Ölçeklenebilir Mimari
